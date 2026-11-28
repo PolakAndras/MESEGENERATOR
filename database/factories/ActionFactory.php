@@ -30,7 +30,7 @@ class ActionFactory extends Factory
      * Alaphelyzet-cselekvés.
      * A default action.
      *
-     * @return \Illuminate\Database\Eloquent\Factories\Factory
+     * @return Factory
      */
     public function default()
     {

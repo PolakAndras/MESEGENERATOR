@@ -4,6 +4,8 @@ namespace Tests\Feature\Wizard;
 
 use App\Models\Character;
 use App\Services\StoryDraftService;
+use App\Support\CanvasState;
+use App\Support\PlacementRules;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\Concerns\BuildsStories;
 use Tests\TestCase;
@@ -12,7 +14,7 @@ use Tests\TestCase;
 // F3: US-04 AC1, AC2 · US-05 AC1 · US-06 AC3 (server-side range) · saving a page without a background.
 class PageEditorTest extends TestCase
 {
-    use RefreshDatabase, BuildsStories;
+    use BuildsStories, RefreshDatabase;
 
     protected function setUp(): void
     {
@@ -124,7 +126,7 @@ class PageEditorTest extends TestCase
         $this->assertNotNull($page['background_id']);
         $this->assertNotEmpty($page['placements']);
         foreach ($page['placements'] as $p) {
-            $this->assertTrue(\App\Support\PlacementRules::isWithin($p['pos_x'], $p['pos_y']));
+            $this->assertTrue(PlacementRules::isWithin($p['pos_x'], $p['pos_y']));
         }
     }
 
@@ -148,7 +150,7 @@ class PageEditorTest extends TestCase
             'animals' => [['character_id' => $this->fox->id, 'pos_x' => 20, 'pos_y' => 60, 'slot' => 1]],
         ]));
 
-        $state = \App\Support\CanvasState::fromDraftPage(session(StoryDraftService::KEY)['pages'][1]);
+        $state = CanvasState::fromDraftPage(session(StoryDraftService::KEY)['pages'][1]);
         $this->assertSame([$this->fox->id, $this->figure->id], array_column($state['placements'], 'character_id'));
         $this->assertSame([1, 2], array_column($state['placements'], 'z_index'));
     }

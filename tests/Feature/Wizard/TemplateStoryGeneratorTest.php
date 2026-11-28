@@ -19,7 +19,7 @@ use Tests\TestCase;
 // companion is constant, a differing pose in the picture shows up, varied, length fitted to age.
 class TemplateStoryGeneratorTest extends TestCase
 {
-    use RefreshDatabase, BuildsStories;
+    use BuildsStories, RefreshDatabase;
 
     private const BOUNDARY = '/(?<=[.!?…])\s+(?=\p{Lu}|„|– \p{Lu})/u';
 
@@ -50,7 +50,7 @@ class TemplateStoryGeneratorTest extends TestCase
 
     private function generate(array $input): array
     {
-        return StoryResponseParser::parse((new TemplateStoryGenerator())->generate($input), count($input['pages']));
+        return StoryResponseParser::parse((new TemplateStoryGenerator)->generate($input), count($input['pages']));
     }
 
     public function test_collection_has_15_themes_with_two_complete_plots()

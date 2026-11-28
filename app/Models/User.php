@@ -5,11 +5,10 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
-use Laravel\Sanctum\HasApiTokens;
 
 class User extends Authenticatable
 {
-    use HasApiTokens, HasFactory, Notifiable;
+    use HasFactory, Notifiable;
 
     // Konstansok a szerepkörökhöz, hogy a kódban ne szöveges literálok szerepeljenek (Backend Schema 5.).
     // Role constants so the code does not rely on string literals (Backend Schema 5.).

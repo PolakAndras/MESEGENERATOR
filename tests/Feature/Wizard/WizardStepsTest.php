@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Wizard;
 
+use App\Models\Character;
 use App\Services\StoryDraftService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Str;
@@ -11,7 +12,7 @@ use Tests\TestCase;
 // F2: US-01 AC1, AC3 · US-02 AC1, AC3 · lépésvédelem (App Flow 4.2). / step guard.
 class WizardStepsTest extends TestCase
 {
-    use RefreshDatabase, BuildsStories;
+    use BuildsStories, RefreshDatabase;
 
     protected function setUp(): void
     {
@@ -138,7 +139,7 @@ class WizardStepsTest extends TestCase
 
     public function test_changing_the_child_figure_swaps_it_on_every_page()
     {
-        $boy = \App\Models\Character::factory()->childFigure('boy', 'red')->create();
+        $boy = Character::factory()->childFigure('boy', 'red')->create();
         $this->completeSteps();
         $this->post(route('stories.create.page.store', 1), $this->pageData());
 
@@ -148,6 +149,8 @@ class WizardStepsTest extends TestCase
         $placements = session(StoryDraftService::KEY)['pages'][1]['placements'];
         $this->assertSame($boy->id, $placements[0]['character_id']);
         $this->assertSame($boy->defaultAction->id, $placements[0]['action_id']);
-        $this->assertSame(50.0, $placements[0]['pos_x']);
+        // A munkamenet JSON-ként tárolódik (Laravel 13), ezért az 50.0 egész számként jön vissza; az érték számít.
+        // The session is stored as JSON (Laravel 13), so 50.0 comes back as an integer; the value is what matters.
+        $this->assertEquals(50.0, $placements[0]['pos_x']);
     }
 }

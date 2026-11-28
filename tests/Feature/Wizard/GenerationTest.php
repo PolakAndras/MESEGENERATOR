@@ -13,7 +13,7 @@ use Tests\TestCase;
 // F4 + F10: US-03 AC2 · US-07 AC4, AC5, AC6, AC9 · US-09 · US-10 AC1. The AI call is always faked with Http::fake().
 class GenerationTest extends TestCase
 {
-    use RefreshDatabase, BuildsStories;
+    use BuildsStories, RefreshDatabase;
 
     protected function setUp(): void
     {

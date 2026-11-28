@@ -23,11 +23,12 @@ jobs:
         uses: actions/checkout@v4
 
       # A Pint a composer.lock-ban rögzített verzióval fut, így helyben és a GitHubon ugyanazt az eredményt adja.
+      # PHP 8.5, mint a VPS-en (Tech Stack 1.5). / PHP 8.5, as on the VPS (Tech Stack 1.5).
       # Pint runs with the version locked in composer.lock, so it gives the same result locally and on GitHub.
-      - name: PHP 8.1 / Set up PHP 8.1
+      - name: PHP 8.5 / Set up PHP 8.5
         uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.1'
+          php-version: '8.5'
           coverage: none
           tools: composer:v2
 

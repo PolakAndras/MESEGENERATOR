@@ -33,7 +33,7 @@ class StoryFactory extends Factory
      * Mese oldalakkal és oldalanként egy állattal, hogy az olvasó-tesztek teljes mesét kapjanak (Backend Schema 11.4).
      * A story with pages and one animal per page, so reader tests get a complete story (Backend Schema 11.4).
      *
-     * @return \Illuminate\Database\Eloquent\Factories\Factory
+     * @return Factory
      */
     public function withPages()
     {

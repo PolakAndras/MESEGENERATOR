@@ -27,7 +27,7 @@ class CharacterFactory extends Factory
      * Állat alaphelyzet-cselekvéssel.
      * An animal with its default action.
      *
-     * @return \Illuminate\Database\Eloquent\Factories\Factory
+     * @return Factory
      */
     public function animal()
     {
@@ -44,7 +44,7 @@ class CharacterFactory extends Factory
      * Gyerekfigura a megadott nemmel és hajszínnel, alaphelyzet-cselekvéssel.
      * A child figure with the given gender and hair colour, with its default action.
      *
-     * @return \Illuminate\Database\Eloquent\Factories\Factory
+     * @return Factory
      */
     public function childFigure(string $gender, string $hairColor)
     {

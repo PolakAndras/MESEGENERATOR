@@ -28,7 +28,7 @@ class UserFactory extends Factory
      * Admin szerepkör; a role nem fillable, ezért afterMaking állítja (Backend Schema 5., 11.4).
      * Admin role; role is not fillable, so afterMaking sets it (Backend Schema 5., 11.4).
      *
-     * @return \Illuminate\Database\Eloquent\Factories\Factory
+     * @return Factory
      */
     public function admin()
     {
@@ -40,7 +40,7 @@ class UserFactory extends Factory
     /**
      * Indicate that the model's email address should be unverified.
      *
-     * @return \Illuminate\Database\Eloquent\Factories\Factory
+     * @return Factory
      */
     public function unverified()
     {

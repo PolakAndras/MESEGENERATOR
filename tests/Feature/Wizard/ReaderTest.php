@@ -9,7 +9,7 @@ use Tests\TestCase;
 // F4: US-08 AC1, AC2, AC5 · US-10 AC3 – az eredményoldal olvasója. / The result page reader.
 class ReaderTest extends TestCase
 {
-    use RefreshDatabase, BuildsStories;
+    use BuildsStories, RefreshDatabase;
 
     protected function setUp(): void
     {

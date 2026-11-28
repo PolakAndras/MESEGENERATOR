@@ -12,7 +12,7 @@ use Tests\TestCase;
 // F7: US-10 AC4 · US-14 AC1, AC2 · US-15 AC1, AC2, AC4 · US-16 AC2 · admin hozzáférés (Backend Schema E-02).
 class SavedStoriesTest extends TestCase
 {
-    use RefreshDatabase, BuildsStories;
+    use BuildsStories, RefreshDatabase;
 
     public function test_guest_cannot_save()
     {

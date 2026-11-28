@@ -22,9 +22,11 @@ Webalkalmazás, amelyben a szülő 4–10 oldalas, illusztrált esti mesét kés
 - Admin: szereplők, cselekvések, hátterek kezelése képfeltöltéssel; az összes mentett mese listája.
 
 ### Technológia
-Laravel 8 · PHP 8.1 · MySQL 8.4 · Blade + natív JavaScript-modulok (build nélkül) · saját CSS dizájntokenekkel · PHPUnit · Pint · saját VPS (nginx + PHP-FPM + MySQL) · Groq (OpenAI-kompatibilis API).
+Laravel 13 · PHP 8.5 · MySQL 8.4 · Blade + natív JavaScript-modulok (build nélkül) · saját CSS dizájntokenekkel · PHPUnit · Pint · saját VPS (nginx + PHP-FPM + MySQL) · Groq (OpenAI-kompatibilis API).
 
 ### Telepítés helyben
+PHP 8.5 kell (a XAMPP PHP-ja régebbi; Windowson a windows.php.net zipje is elég, például `D:\prog\php85`). Ha a `php` parancs nem a 8.5-öt indítja, a parancsokban a teljes útvonalat add meg (például `D:\prog\php85\php.exe artisan serve`).
+
 1. `composer install`
 2. `cp .env.example .env`, majd töltsd ki az adatbázis adatait és az `ADMIN_EMAIL` / `ADMIN_PASSWORD` értékét.
 3. `php artisan key:generate`
@@ -65,9 +67,11 @@ A web application where a parent creates an illustrated 4–10 page bedtime stor
 - Admin: managing characters, actions and backgrounds with image upload; a list of all saved stories.
 
 ### Tech stack
-Laravel 8 · PHP 8.1 · MySQL 8.4 · Blade + native JavaScript modules (no build step) · custom CSS with design tokens · PHPUnit · Pint · own VPS (nginx + PHP-FPM + MySQL) · Groq (OpenAI-compatible API).
+Laravel 13 · PHP 8.5 · MySQL 8.4 · Blade + native JavaScript modules (no build step) · custom CSS with design tokens · PHPUnit · Pint · own VPS (nginx + PHP-FPM + MySQL) · Groq (OpenAI-compatible API).
 
 ### Local setup
+PHP 8.5 is required (XAMPP's PHP is older; on Windows the zip from windows.php.net is enough, e.g. `D:\prog\php85`). If `php` does not start 8.5, use the full path in the commands (e.g. `D:\prog\php85\php.exe artisan serve`).
+
 1. `composer install`
 2. `cp .env.example .env`, then fill in the database settings and `ADMIN_EMAIL` / `ADMIN_PASSWORD`.
 3. `php artisan key:generate`

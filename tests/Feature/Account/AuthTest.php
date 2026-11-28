@@ -13,7 +13,7 @@ use Tests\TestCase;
 // F6: US-10 AC5 · US-11 AC1, AC2 · US-12 AC1, AC2 · US-13 AC2 · US-19.
 class AuthTest extends TestCase
 {
-    use RefreshDatabase, BuildsStories;
+    use BuildsStories, RefreshDatabase;
 
     private function registration(array $overrides = []): array
     {
